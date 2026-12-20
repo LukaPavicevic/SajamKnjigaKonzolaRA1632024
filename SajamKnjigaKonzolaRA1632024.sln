@@ -1,9 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.12.35521.163 d17.12
+VisualStudioVersion = 17.12.35521.163
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SajamKnjigaKonzolaRA1632024", "SajamKnjigaKonzolaRA1632024\SajamKnjigaKonzolaRA1632024.csproj", "{15975BDA-CAA9-4362-AA91-FBB513A7E1DE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SajamKnjigaWPFRA1632024", "SajamKnjigaWPFRA1632024\SajamKnjigaWPFRA1632024.csproj", "{8CC52395-041D-43CE-8F4A-6C1669E342A8}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +17,10 @@ Global
 		{15975BDA-CAA9-4362-AA91-FBB513A7E1DE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{15975BDA-CAA9-4362-AA91-FBB513A7E1DE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{15975BDA-CAA9-4362-AA91-FBB513A7E1DE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8CC52395-041D-43CE-8F4A-6C1669E342A8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8CC52395-041D-43CE-8F4A-6C1669E342A8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8CC52395-041D-43CE-8F4A-6C1669E342A8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8CC52395-041D-43CE-8F4A-6C1669E342A8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

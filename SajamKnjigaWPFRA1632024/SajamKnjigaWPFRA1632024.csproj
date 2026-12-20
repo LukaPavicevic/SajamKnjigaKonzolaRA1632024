@@ -9,10 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="DTO\" />
-    <Folder Include="Controller\" />
     <Folder Include="View\" />
-    <Folder Include="Observer\" />
   </ItemGroup>
 
 </Project>

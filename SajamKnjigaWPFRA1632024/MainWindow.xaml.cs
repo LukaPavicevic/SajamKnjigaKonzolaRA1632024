@@ -18,8 +18,14 @@ namespace SajamKnjigaWPFRA1632024
         private readonly AdresaDAO _adresaDAO = new AdresaDAO();
         private readonly PosetilacController _posetilacController;
         private readonly DispatcherTimer _clockTimer;
+        private readonly AutorDAO _autorDAO = new AutorDAO();
+        private readonly KnjigaDAO _knjigaDAO = new KnjigaDAO();
+        private readonly AutorController _autorController;
+        private readonly KnjigaController _knjigaController;
 
         public ObservableCollection<PosetilacDTO> Posetioci { get; } = new ObservableCollection<PosetilacDTO>();
+        public ObservableCollection<AutorDTO> Autori { get; } = new ObservableCollection<AutorDTO>();
+        public ObservableCollection<KnjigaDTO> Knjige { get; } = new ObservableCollection<KnjigaDTO>();
 
         public MainWindow()
         {
@@ -27,7 +33,12 @@ namespace SajamKnjigaWPFRA1632024
             DataContext = this;
 
             _posetilacController = new PosetilacController(_posetilacDAO);
+            _autorController = new AutorController(_autorDAO);
+            _knjigaController = new KnjigaController(_knjigaDAO);
+
             _posetilacController.Subscribe(this);
+            _autorController.Subscribe(this);
+            _knjigaController.Subscribe(this);
 
             ConfigureColumns();
             Update();
@@ -37,6 +48,7 @@ namespace SajamKnjigaWPFRA1632024
             _clockTimer.Start();
             UpdateClockStatus();
         }
+
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
@@ -80,7 +92,20 @@ namespace SajamKnjigaWPFRA1632024
                 string adrTekst = adr == null ? "" : $"{adr.Ulica} {adr.Broj}, {adr.Grad}";
                 Posetioci.Add(PosetilacDTO.FromPosetilac(p, adrTekst));
             }
+
+            Autori.Clear();
+            foreach (var a in _autorController.GetAll())
+            {
+                Autori.Add(AutorDTO.FromAutor(a));
+            }
+
+            Knjige.Clear();
+            foreach (var k in _knjigaController.GetAll())
+            {
+                Knjige.Add(KnjigaDTO.FromKnjiga(k));
+            }
         }
+
 
         private void UpdateClockStatus()
         {
@@ -114,34 +139,63 @@ namespace SajamKnjigaWPFRA1632024
 
         private void New_Click(object sender, RoutedEventArgs e)
         {
-            if (MainTabControl.SelectedItem != PosetiociTab)
-                return;
-
-            var dialog = new View.PosetilacDialog(jeIzmena: false) { Owner = this };
-            if (dialog.ShowDialog() == true)
+            if (MainTabControl.SelectedItem == PosetiociTab)
             {
-                _posetilacController.Add(dialog.PosetilacData.ToPosetilac());
+                var dialog = new View.PosetilacDialog(jeIzmena: false) { Owner = this };
+                if (dialog.ShowDialog() == true)
+                    _posetilacController.Add(dialog.PosetilacData.ToPosetilac());
+            }
+            else if (MainTabControl.SelectedItem == AutoriTab)
+            {
+                var dialog = new View.AutorDialog(jeIzmena: false) { Owner = this };
+                if (dialog.ShowDialog() == true)
+                    _autorController.Add(dialog.AutorData.ToAutor());
+            }
+            else if (MainTabControl.SelectedItem == KnjigeTab)
+            {
+                var dialog = new View.KnjigaDialog(jeIzmena: false) { Owner = this };
+                if (dialog.ShowDialog() == true)
+                    _knjigaController.Add(dialog.KnjigaData.ToKnjiga());
             }
         }
 
         private void Edit_Click(object sender, RoutedEventArgs e)
         {
-            if (MainTabControl.SelectedItem != PosetiociTab || PosetiociGrid.SelectedItem is not PosetilacDTO selected)
-                return;
-
-            var dialog = new View.PosetilacDialog(selected, jeIzmena: true) { Owner = this };
-            if (dialog.ShowDialog() == true)
+            if (MainTabControl.SelectedItem == PosetiociTab && PosetiociGrid.SelectedItem is PosetilacDTO selectedPosetilac)
             {
-                var izmenjen = dialog.PosetilacData.ToPosetilac();
-                izmenjen.Id = selected.Id;
-                _posetilacController.UpdatePosetilac(izmenjen);
+                var dialog = new View.PosetilacDialog(selectedPosetilac, jeIzmena: true) { Owner = this };
+                if (dialog.ShowDialog() == true)
+                {
+                    var izmenjen = dialog.PosetilacData.ToPosetilac();
+                    izmenjen.Id = selectedPosetilac.Id;
+                    _posetilacController.UpdatePosetilac(izmenjen);
+                }
+            }
+            else if (MainTabControl.SelectedItem == AutoriTab && AutoriGrid.SelectedItem is AutorDTO selectedAutor)
+            {
+                var dialog = new View.AutorDialog(selectedAutor, jeIzmena: true) { Owner = this };
+                if (dialog.ShowDialog() == true)
+                {
+                    var izmenjen = dialog.AutorData.ToAutor();
+                    izmenjen.Id = selectedAutor.Id;
+                    _autorController.UpdateAutor(izmenjen);
+                }
+            }
+            else if (MainTabControl.SelectedItem == KnjigeTab && KnjigeGrid.SelectedItem is KnjigaDTO selectedKnjiga)
+            {
+                var dialog = new View.KnjigaDialog(selectedKnjiga, jeIzmena: true) { Owner = this };
+                if (dialog.ShowDialog() == true)
+                {
+                    var izmenjena = dialog.KnjigaData.ToKnjiga();
+                    izmenjena.Id = selectedKnjiga.Id;
+                    _knjigaController.UpdateKnjiga(izmenjena);
+                }
             }
         }
 
-
         private void Delete_Click(object sender, RoutedEventArgs e)
         {
-            if (MainTabControl.SelectedItem == PosetiociTab && PosetiociGrid.SelectedItem is PosetilacDTO selected)
+            if (MainTabControl.SelectedItem == PosetiociTab && PosetiociGrid.SelectedItem is PosetilacDTO selectedPosetilac)
             {
                 var result = MessageBox.Show(
                     "Da li ste sigurni da želite da obrišete posetioca?",
@@ -150,11 +204,32 @@ namespace SajamKnjigaWPFRA1632024
                     MessageBoxImage.Question);
 
                 if (result == MessageBoxResult.Yes)
-                {
-                    _posetilacController.Delete(selected.Id);
-                }
+                    _posetilacController.Delete(selectedPosetilac.Id);
+            }
+            else if (MainTabControl.SelectedItem == AutoriTab && AutoriGrid.SelectedItem is AutorDTO selectedAutor)
+            {
+                var result = MessageBox.Show(
+                    "Da li ste sigurni da želite da obrišete autora?",
+                    "Brisanje autora",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question);
+
+                if (result == MessageBoxResult.Yes)
+                    _autorController.Delete(selectedAutor.Id);
+            }
+            else if (MainTabControl.SelectedItem == KnjigeTab && KnjigeGrid.SelectedItem is KnjigaDTO selectedKnjiga)
+            {
+                var result = MessageBox.Show(
+                    "Da li ste sigurni da želite da obrišete knjigu?",
+                    "Brisanje knjige",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question);
+
+                if (result == MessageBoxResult.Yes)
+                    _knjigaController.Delete(selectedKnjiga.Id);
             }
         }
+
 
         private void Save_Click(object sender, RoutedEventArgs e)
         {
@@ -179,6 +254,7 @@ namespace SajamKnjigaWPFRA1632024
         private void Search_Click(object sender, RoutedEventArgs e)
         {
             string query = SearchTextBox.Text.Trim().ToLower();
+
             if (MainTabControl.SelectedItem == PosetiociTab)
             {
                 Posetioci.Clear();
@@ -196,7 +272,36 @@ namespace SajamKnjigaWPFRA1632024
                     }
                 }
             }
+            else if (MainTabControl.SelectedItem == AutoriTab)
+            {
+                Autori.Clear();
+                foreach (var a in _autorController.GetAll())
+                {
+                    var dto = AutorDTO.FromAutor(a);
+                    if (string.IsNullOrEmpty(query) ||
+                        dto.Prezime.ToLower().Contains(query) ||
+                        dto.Ime.ToLower().Contains(query))
+                    {
+                        Autori.Add(dto);
+                    }
+                }
+            }
+            else if (MainTabControl.SelectedItem == KnjigeTab)
+            {
+                Knjige.Clear();
+                foreach (var k in _knjigaController.GetAll())
+                {
+                    var dto = KnjigaDTO.FromKnjiga(k);
+                    if (string.IsNullOrEmpty(query) ||
+                        dto.Naziv.ToLower().Contains(query) ||
+                        dto.ISBN.ToLower().Contains(query))
+                    {
+                        Knjige.Add(dto);
+                    }
+                }
+            }
         }
+
         private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
         {
             if (Keyboard.Modifiers != ModifierKeys.Control)

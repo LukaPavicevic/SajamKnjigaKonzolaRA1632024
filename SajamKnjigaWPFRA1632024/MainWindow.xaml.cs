@@ -114,19 +114,30 @@ namespace SajamKnjigaWPFRA1632024
 
         private void New_Click(object sender, RoutedEventArgs e)
         {
-            if (MainTabControl.SelectedItem == PosetiociTab)
+            if (MainTabControl.SelectedItem != PosetiociTab)
+                return;
+
+            var dialog = new View.PosetilacDialog(jeIzmena: false) { Owner = this };
+            if (dialog.ShowDialog() == true)
             {
-                MessageBox.Show("Ovde otvaramo modalan dijalog za dodavanje posetioca (8.10).", "Info");
+                _posetilacController.Add(dialog.PosetilacData.ToPosetilac());
             }
         }
 
         private void Edit_Click(object sender, RoutedEventArgs e)
         {
-            if (MainTabControl.SelectedItem == PosetiociTab && PosetiociGrid.SelectedItem is PosetilacDTO selected)
+            if (MainTabControl.SelectedItem != PosetiociTab || PosetiociGrid.SelectedItem is not PosetilacDTO selected)
+                return;
+
+            var dialog = new View.PosetilacDialog(selected, jeIzmena: true) { Owner = this };
+            if (dialog.ShowDialog() == true)
             {
-                MessageBox.Show($"Izmena posetioca: {selected.Ime} {selected.Prezime} (8.11).", "Info");
+                var izmenjen = dialog.PosetilacData.ToPosetilac();
+                izmenjen.Id = selected.Id;
+                _posetilacController.UpdatePosetilac(izmenjen);
             }
         }
+
 
         private void Delete_Click(object sender, RoutedEventArgs e)
         {

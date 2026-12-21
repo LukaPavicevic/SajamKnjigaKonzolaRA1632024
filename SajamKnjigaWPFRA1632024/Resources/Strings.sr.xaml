@@ -1,0 +1,38 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="AppTitle">Sajam knjiga</sys:String>
+    <sys:String x:Key="TabVisitors">Posetioci</sys:String>
+    <sys:String x:Key="TabAuthors">Autori</sys:String>
+    <sys:String x:Key="TabBooks">Knjige</sys:String>
+
+    <sys:String x:Key="MenuFile">_Fajl</sys:String>
+    <sys:String x:Key="MenuNew">_Novo</sys:String>
+    <sys:String x:Key="MenuSave">_Sačuvaj</sys:String>
+    <sys:String x:Key="MenuOpen">_Otvori</sys:String>
+    <sys:String x:Key="MenuClose">_Zatvori</sys:String>
+    <sys:String x:Key="MenuEdit">_Izmena</sys:String>
+    <sys:String x:Key="MenuEditItem">_Izmeni</sys:String>
+    <sys:String x:Key="MenuDeleteItem">_Obriši</sys:String>
+    <sys:String x:Key="MenuLanguage">_Jezik</sys:String>
+    <sys:String x:Key="LangSerbian">Srpski</sys:String>
+    <sys:String x:Key="LangEnglish">English</sys:String>
+    <sys:String x:Key="MenuHelp">_Pomoć</sys:String>
+    <sys:String x:Key="MenuAbout">_O aplikaciji</sys:String>
+
+    <sys:String x:Key="ColCardNumber">Broj članske karte</sys:String>
+    <sys:String x:Key="ColFirstName">Ime</sys:String>
+    <sys:String x:Key="ColLastName">Prezime</sys:String>
+    <sys:String x:Key="ColAddress">Adresa</sys:String>
+    <sys:String x:Key="ColStatus">Status</sys:String>
+    <sys:String x:Key="ColIdCard">Broj lične karte</sys:String>
+    <sys:String x:Key="ColBirthDate">Datum rođenja</sys:String>
+    <sys:String x:Key="ColEmail">E-mail</sys:String>
+    <sys:String x:Key="ColTitle">Naziv</sys:String>
+    <sys:String x:Key="ColPrice">Cena</sys:String>
+    <sys:String x:Key="ColYear">Godina izdanja</sys:String>
+    <sys:String x:Key="ColGenre">Žanr</sys:String>
+
+    <sys:String x:Key="Confirm">Potvrdi</sys:String>
+    <sys:String x:Key="Cancel">Odustani</sys:String>
+</ResourceDictionary>

@@ -1,57 +1,59 @@
 ﻿<Window x:Class="SajamKnjigaWPFRA1632024.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Sajam knjiga"
+        Title="{DynamicResource AppTitle}"
         WindowStartupLocation="CenterScreen"
         Loaded="Window_Loaded"
         PreviewKeyDown="Window_PreviewKeyDown">
-
-
     <DockPanel LastChildFill="True">
-        <!-- Menu Bar (8.6) -->
+        <!-- Menu Bar -->
         <Menu DockPanel.Dock="Top">
-            <MenuItem Header="_File">
-                <MenuItem Header="_New" InputGestureText="Ctrl+N" Click="New_Click"/>
-                <MenuItem Header="_Save" InputGestureText="Ctrl+S" Click="Save_Click"/>
-                <MenuItem Header="_Open">
-                    <MenuItem Header="Posetioci" Click="OpenPosetioci_Click"/>
-                    <MenuItem Header="Autori" Click="OpenAutori_Click"/>
-                    <MenuItem Header="Knjige" Click="OpenKnjige_Click"/>
+            <MenuItem Header="{DynamicResource MenuFile}">
+                <MenuItem Header="{DynamicResource MenuNew}" InputGestureText="Ctrl+N" Click="New_Click"/>
+                <MenuItem Header="{DynamicResource MenuSave}" InputGestureText="Ctrl+S" Click="Save_Click"/>
+                <MenuItem Header="{DynamicResource MenuOpen}">
+                    <MenuItem Header="{DynamicResource TabVisitors}" Click="OpenPosetioci_Click"/>
+                    <MenuItem Header="{DynamicResource TabAuthors}" Click="OpenAutori_Click"/>
+                    <MenuItem Header="{DynamicResource TabBooks}" Click="OpenKnjige_Click"/>
                     <MenuItem Header="Izdavači" Click="OpenIzdavaci_Click"/>
                 </MenuItem>
                 <Separator/>
-                <MenuItem Header="_Close" Click="Close_Click"/>
+                <MenuItem Header="{DynamicResource MenuClose}" Click="Close_Click"/>
             </MenuItem>
-            <MenuItem Header="_Edit">
-                <MenuItem Header="_Edit" InputGestureText="Ctrl+E" Click="Edit_Click"/>
-                <MenuItem Header="_Delete" InputGestureText="Ctrl+D" Click="Delete_Click"/>
+            <MenuItem Header="{DynamicResource MenuEdit}">
+                <MenuItem Header="{DynamicResource MenuEditItem}" InputGestureText="Ctrl+E" Click="Edit_Click"/>
+                <MenuItem Header="{DynamicResource MenuDeleteItem}" InputGestureText="Ctrl+D" Click="Delete_Click"/>
             </MenuItem>
-            <MenuItem Header="_Help">
-                <MenuItem Header="_About" Click="About_Click"/>
+            <MenuItem Header="{DynamicResource MenuLanguage}">
+                <MenuItem Header="{DynamicResource LangSerbian}" Click="SetSerbian_Click"/>
+                <MenuItem Header="{DynamicResource LangEnglish}" Click="SetEnglish_Click"/>
+            </MenuItem>
+            <MenuItem Header="{DynamicResource MenuHelp}">
+                <MenuItem Header="{DynamicResource MenuAbout}" Click="About_Click"/>
             </MenuItem>
         </Menu>
 
-        <!-- Toolbar (8.7) -->
+        <!-- Toolbar -->
         <ToolBarTray DockPanel.Dock="Top">
             <ToolBar>
-                <Button ToolTip="Dodaj (Ctrl+N)" Click="New_Click">
+                <Button ToolTip="Ctrl+N" Click="New_Click">
                     <TextBlock Text="+" FontWeight="Bold" FontSize="16" Padding="6,0"/>
                 </Button>
-                <Button ToolTip="Izmeni (Ctrl+E)" Click="Edit_Click">
+                <Button ToolTip="Ctrl+E" Click="Edit_Click">
                     <TextBlock Text="✎" FontSize="14" Padding="6,0"/>
                 </Button>
-                <Button ToolTip="Obriši (Ctrl+D)" Click="Delete_Click">
+                <Button ToolTip="Ctrl+D" Click="Delete_Click">
                     <TextBlock Text="🗑" FontSize="14" Padding="6,0"/>
                 </Button>
                 <Separator/>
                 <TextBox x:Name="SearchTextBox" Width="180" VerticalAlignment="Center" Margin="4,0"/>
-                <Button ToolTip="Pretraga" Click="Search_Click">
+                <Button Click="Search_Click">
                     <TextBlock Text="🔍" FontSize="13" Padding="6,0"/>
                 </Button>
             </ToolBar>
         </ToolBarTray>
 
-        <!-- Status Bar (8.8) -->
+        <!-- Status Bar -->
         <StatusBar DockPanel.Dock="Bottom">
             <StatusBarItem x:Name="StatusAppAndTab" Content="Sajam knjiga - Posetioci"/>
             <StatusBarItem HorizontalAlignment="Right">
@@ -62,10 +64,9 @@
             </StatusBarItem>
         </StatusBar>
 
-        <!-- Centralni panel sa tabovima (8.5 i 8.9) -->
+        <!-- TabControl -->
         <TabControl x:Name="MainTabControl" SelectionChanged="MainTabControl_SelectionChanged">
-            <!-- Tab 1: Posetioci -->
-            <TabItem x:Name="PosetiociTab" Header="Posetioci">
+            <TabItem x:Name="PosetiociTab" Header="{DynamicResource TabVisitors}">
                 <DataGrid x:Name="PosetiociGrid"
                           ItemsSource="{Binding Posetioci}"
                           AutoGenerateColumns="False"
@@ -73,17 +74,17 @@
                           SelectionMode="Single"/>
             </TabItem>
 
-            <!-- Tab 2: Autori -->
-            <TabItem x:Name="AutoriTab" Header="Autori">
+            <TabItem x:Name="AutoriTab" Header="{DynamicResource TabAuthors}">
                 <DataGrid x:Name="AutoriGrid"
+                          ItemsSource="{Binding Autori}"
                           AutoGenerateColumns="False"
                           IsReadOnly="True"
                           SelectionMode="Single"/>
             </TabItem>
 
-            <!-- Tab 3: Knjige -->
-            <TabItem x:Name="KnjigeTab" Header="Knjige">
+            <TabItem x:Name="KnjigeTab" Header="{DynamicResource TabBooks}">
                 <DataGrid x:Name="KnjigeGrid"
+                          ItemsSource="{Binding Knjige}"
                           AutoGenerateColumns="False"
                           IsReadOnly="True"
                           SelectionMode="Single"/>

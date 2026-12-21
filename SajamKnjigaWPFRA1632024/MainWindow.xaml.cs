@@ -9,6 +9,7 @@ using SajamKnjigaWPFRA1632024.Controller;
 using SajamKnjigaWPFRA1632024.DAO;
 using SajamKnjigaWPFRA1632024.DTO;
 using SajamKnjigaWPFRA1632024.Observer;
+using SajamKnjigaWPFRA1632024.Services;
 
 namespace SajamKnjigaWPFRA1632024
 {
@@ -16,12 +17,13 @@ namespace SajamKnjigaWPFRA1632024
     {
         private readonly PosetilacDAO _posetilacDAO = new PosetilacDAO();
         private readonly AdresaDAO _adresaDAO = new AdresaDAO();
-        private readonly PosetilacController _posetilacController;
-        private readonly DispatcherTimer _clockTimer;
         private readonly AutorDAO _autorDAO = new AutorDAO();
         private readonly KnjigaDAO _knjigaDAO = new KnjigaDAO();
+
+        private readonly PosetilacController _posetilacController;
         private readonly AutorController _autorController;
         private readonly KnjigaController _knjigaController;
+        private readonly DispatcherTimer _clockTimer;
 
         public ObservableCollection<PosetilacDTO> Posetioci { get; } = new ObservableCollection<PosetilacDTO>();
         public ObservableCollection<AutorDTO> Autori { get; } = new ObservableCollection<AutorDTO>();
@@ -40,6 +42,8 @@ namespace SajamKnjigaWPFRA1632024
             _autorController.Subscribe(this);
             _knjigaController.Subscribe(this);
 
+            LocalizationService.LanguageChanged += OnLanguageChanged;
+
             ConfigureColumns();
             Update();
 
@@ -48,7 +52,6 @@ namespace SajamKnjigaWPFRA1632024
             _clockTimer.Start();
             UpdateClockStatus();
         }
-
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
@@ -62,25 +65,25 @@ namespace SajamKnjigaWPFRA1632024
         private void ConfigureColumns()
         {
             PosetiociGrid.Columns.Clear();
-            PosetiociGrid.Columns.Add(new DataGridTextColumn { Header = "Broj članske karte", Binding = new Binding("BrojClanskeKarte") });
-            PosetiociGrid.Columns.Add(new DataGridTextColumn { Header = "Ime", Binding = new Binding("Ime") });
-            PosetiociGrid.Columns.Add(new DataGridTextColumn { Header = "Prezime", Binding = new Binding("Prezime") });
-            PosetiociGrid.Columns.Add(new DataGridTextColumn { Header = "Adresa", Binding = new Binding("AdresaPrikaz"), Width = new DataGridLength(1, DataGridLengthUnitType.Star) });
-            PosetiociGrid.Columns.Add(new DataGridTextColumn { Header = "Status", Binding = new Binding("Status") });
+            PosetiociGrid.Columns.Add(new DataGridTextColumn { Header = LocalizationService.GetString("ColCardNumber"), Binding = new Binding("BrojClanskeKarte") });
+            PosetiociGrid.Columns.Add(new DataGridTextColumn { Header = LocalizationService.GetString("ColFirstName"), Binding = new Binding("Ime") });
+            PosetiociGrid.Columns.Add(new DataGridTextColumn { Header = LocalizationService.GetString("ColLastName"), Binding = new Binding("Prezime") });
+            PosetiociGrid.Columns.Add(new DataGridTextColumn { Header = LocalizationService.GetString("ColAddress"), Binding = new Binding("AdresaPrikaz"), Width = new DataGridLength(1, DataGridLengthUnitType.Star) });
+            PosetiociGrid.Columns.Add(new DataGridTextColumn { Header = LocalizationService.GetString("ColStatus"), Binding = new Binding("Status") });
 
             AutoriGrid.Columns.Clear();
-            AutoriGrid.Columns.Add(new DataGridTextColumn { Header = "Ime", Binding = new Binding("Ime") });
-            AutoriGrid.Columns.Add(new DataGridTextColumn { Header = "Prezime", Binding = new Binding("Prezime") });
-            AutoriGrid.Columns.Add(new DataGridTextColumn { Header = "Broj lične karte", Binding = new Binding("BrojLicneKarte") });
-            AutoriGrid.Columns.Add(new DataGridTextColumn { Header = "Datum rođenja", Binding = new Binding("DatumRodjenja") });
-            AutoriGrid.Columns.Add(new DataGridTextColumn { Header = "E-mail", Binding = new Binding("Email"), Width = new DataGridLength(1, DataGridLengthUnitType.Star) });
+            AutoriGrid.Columns.Add(new DataGridTextColumn { Header = LocalizationService.GetString("ColFirstName"), Binding = new Binding("Ime") });
+            AutoriGrid.Columns.Add(new DataGridTextColumn { Header = LocalizationService.GetString("ColLastName"), Binding = new Binding("Prezime") });
+            AutoriGrid.Columns.Add(new DataGridTextColumn { Header = LocalizationService.GetString("ColIdCard"), Binding = new Binding("BrojLicneKarte") });
+            AutoriGrid.Columns.Add(new DataGridTextColumn { Header = LocalizationService.GetString("ColBirthDate"), Binding = new Binding("DatumRodjenja") });
+            AutoriGrid.Columns.Add(new DataGridTextColumn { Header = LocalizationService.GetString("ColEmail"), Binding = new Binding("Email"), Width = new DataGridLength(1, DataGridLengthUnitType.Star) });
 
             KnjigeGrid.Columns.Clear();
             KnjigeGrid.Columns.Add(new DataGridTextColumn { Header = "ISBN", Binding = new Binding("ISBN") });
-            KnjigeGrid.Columns.Add(new DataGridTextColumn { Header = "Naziv", Binding = new Binding("Naziv"), Width = new DataGridLength(1, DataGridLengthUnitType.Star) });
-            KnjigeGrid.Columns.Add(new DataGridTextColumn { Header = "Cena", Binding = new Binding("Cena") });
-            KnjigeGrid.Columns.Add(new DataGridTextColumn { Header = "Godina izdanja", Binding = new Binding("GodinaIzdanja") });
-            KnjigeGrid.Columns.Add(new DataGridTextColumn { Header = "Žanr", Binding = new Binding("Zanr") });
+            KnjigeGrid.Columns.Add(new DataGridTextColumn { Header = LocalizationService.GetString("ColTitle"), Binding = new Binding("Naziv"), Width = new DataGridLength(1, DataGridLengthUnitType.Star) });
+            KnjigeGrid.Columns.Add(new DataGridTextColumn { Header = LocalizationService.GetString("ColPrice"), Binding = new Binding("Cena") });
+            KnjigeGrid.Columns.Add(new DataGridTextColumn { Header = LocalizationService.GetString("ColYear"), Binding = new Binding("GodinaIzdanja") });
+            KnjigeGrid.Columns.Add(new DataGridTextColumn { Header = LocalizationService.GetString("ColGenre"), Binding = new Binding("Zanr") });
         }
 
         public void Update()
@@ -106,7 +109,6 @@ namespace SajamKnjigaWPFRA1632024
             }
         }
 
-
         private void UpdateClockStatus()
         {
             var now = DateTime.Now;
@@ -123,17 +125,36 @@ namespace SajamKnjigaWPFRA1632024
         private void UpdateStatusTabName()
         {
             if (MainTabControl?.SelectedItem is TabItem selected)
-                StatusAppAndTab.Content = $"Sajam knjiga - {selected.Header}";
+            {
+                string appTitle = LocalizationService.GetString("AppTitle");
+                string tabText = selected.Header?.ToString() ?? "";
+                StatusAppAndTab.Content = $"{appTitle} - {tabText}";
+            }
         }
 
-        private void KeyBinding_Executed(object sender, ExecutedRoutedEventArgs e)
+        private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
         {
-            switch (e.Parameter?.ToString())
+            if (Keyboard.Modifiers != ModifierKeys.Control)
+                return;
+
+            switch (e.Key)
             {
-                case "New": New_Click(sender, e); break;
-                case "Save": Save_Click(sender, e); break;
-                case "Edit": Edit_Click(sender, e); break;
-                case "Delete": Delete_Click(sender, e); break;
+                case Key.N:
+                    New_Click(sender, e);
+                    e.Handled = true;
+                    break;
+                case Key.S:
+                    Save_Click(sender, e);
+                    e.Handled = true;
+                    break;
+                case Key.E:
+                    Edit_Click(sender, e);
+                    e.Handled = true;
+                    break;
+                case Key.D:
+                    Delete_Click(sender, e);
+                    e.Handled = true;
+                    break;
             }
         }
 
@@ -230,7 +251,6 @@ namespace SajamKnjigaWPFRA1632024
             }
         }
 
-
         private void Save_Click(object sender, RoutedEventArgs e)
         {
             MessageBox.Show("Stanje se čuva automatski pri svakoj izmeni u DAO sloju.", "Sačuvano");
@@ -241,6 +261,15 @@ namespace SajamKnjigaWPFRA1632024
         private void OpenKnjige_Click(object sender, RoutedEventArgs e) => MainTabControl.SelectedItem = KnjigeTab;
         private void OpenIzdavaci_Click(object sender, RoutedEventArgs e) => MessageBox.Show("Prozor za izdavače (sledeća faza).", "Info");
         private void Close_Click(object sender, RoutedEventArgs e) => Close();
+
+        private void SetSerbian_Click(object sender, RoutedEventArgs e) => LocalizationService.SetLanguage("sr-RS");
+        private void SetEnglish_Click(object sender, RoutedEventArgs e) => LocalizationService.SetLanguage("en-US");
+
+        private void OnLanguageChanged()
+        {
+            ConfigureColumns();
+            UpdateStatusTabName();
+        }
 
         private void About_Click(object sender, RoutedEventArgs e)
         {
@@ -301,32 +330,5 @@ namespace SajamKnjigaWPFRA1632024
                 }
             }
         }
-
-        private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
-        {
-            if (Keyboard.Modifiers != ModifierKeys.Control)
-                return;
-
-            switch (e.Key)
-            {
-                case Key.N:
-                    New_Click(sender, e);
-                    e.Handled = true;
-                    break;
-                case Key.S:
-                    Save_Click(sender, e);
-                    e.Handled = true;
-                    break;
-                case Key.E:
-                    Edit_Click(sender, e);
-                    e.Handled = true;
-                    break;
-                case Key.D:
-                    Delete_Click(sender, e);
-                    e.Handled = true;
-                    break;
-            }
-        }
-
     }
 }

@@ -30,36 +30,37 @@
 
             <Label Grid.Row="0" Grid.Column="0" Content="Broj članske karte *"/>
             <TextBox Grid.Row="0" Grid.Column="1" Margin="0,2"
-                     Text="{Binding BrojClanskeKarte, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+                     Text="{Binding PosetilacData.BrojClanskeKarte, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
             <Label Grid.Row="1" Grid.Column="0" Content="Ime *"/>
             <TextBox Grid.Row="1" Grid.Column="1" Margin="0,2"
-                     Text="{Binding Ime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+                     Text="{Binding PosetilacData.Ime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
             <Label Grid.Row="2" Grid.Column="0" Content="Prezime *"/>
             <TextBox Grid.Row="2" Grid.Column="1" Margin="0,2"
-                     Text="{Binding Prezime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+                     Text="{Binding PosetilacData.Prezime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
             <Label Grid.Row="3" Grid.Column="0" Content="Datum rođenja *"/>
             <DatePicker Grid.Row="3" Grid.Column="1" Margin="0,2"
-                        SelectedDate="{Binding DatumRodjenja, UpdateSourceTrigger=PropertyChanged}"/>
+                        SelectedDate="{Binding PosetilacData.DatumRodjenja, UpdateSourceTrigger=PropertyChanged}"/>
 
             <Label Grid.Row="4" Grid.Column="0" Content="Kontakt telefon *"/>
             <TextBox Grid.Row="4" Grid.Column="1" Margin="0,2"
-                     Text="{Binding KontaktTelefon, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+                     Text="{Binding PosetilacData.KontaktTelefon, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
             <Label Grid.Row="5" Grid.Column="0" Content="Email *"/>
             <TextBox Grid.Row="5" Grid.Column="1" Margin="0,2"
-                     Text="{Binding Email, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+                     Text="{Binding PosetilacData.Email, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
             <Label Grid.Row="6" Grid.Column="0" Content="Status *"/>
             <ComboBox Grid.Row="6" Grid.Column="1" Margin="0,2"
                       ItemsSource="{Binding StatusOpcije}"
-                      SelectedItem="{Binding Status, UpdateSourceTrigger=PropertyChanged}"/>
+                      SelectedItem="{Binding PosetilacData.Status, UpdateSourceTrigger=PropertyChanged}"/>
 
             <Label Grid.Row="7" Grid.Column="0" Content="ID Adrese *"/>
             <TextBox Grid.Row="7" Grid.Column="1" Margin="0,2"
-                     Text="{Binding AdresaId, UpdateSourceTrigger=PropertyChanged}"/>
+                     Text="{Binding PosetilacData.AdresaId, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+
         </Grid>
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
